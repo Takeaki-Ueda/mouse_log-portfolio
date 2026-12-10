@@ -139,6 +139,34 @@ Database validation: Passed
 検証項目に含まれない情報の欠落や
 入力内容の誤りまで否定するものではない。
 
+### Semantic Validation
+
+SQLiteの構造的整合性および外部キー整合性とは別に、
+研究記録における論理的な矛盾を検証する。
+
+| Severity | Validation target |
+| --- | --- |
+| Error | 将来日付の生死記録 |
+| Error | 搬入前の生死記録 |
+| Error | 出生日と搬入日の矛盾 |
+| Error | 死亡日より後の測定記録 |
+| Error | 搬入前の測定記録 |
+| Error | 搬入前から始まるケージ所属記録 |
+| Info | 週齢の算出根拠の欠落 |
+| Info | 訂正された妥当範囲外の測定値の追跡 |
+
+この検証は、実装された条件に基づく
+記録上の矛盾および情報の欠落の検出を目的とする。
+
+研究データの真実性や実験方法の科学的妥当性を
+保証するものではない。
+
+Implementation references (internal):
+
+- src/db.py: check_integrity()
+- src/queries.py: semantic_anomalies()
+- schema/003_correction_and_calendar.sql: v_semantic_anomaly
+
 ## 4. Windows GUI Validation
 
 Windows実機上のv3.0.6で、
