@@ -182,11 +182,20 @@ Windows実機上に構築した独立DEMO環境を使用した。
 | --- | --- |
 | Local backup | Completed |
 | NAS backup transfer | Completed |
+| Local backups displayed | 1 |
 | NAS saved backups displayed | 1 |
 | Pending backups displayed | 0 |
+| Latest backup hash | Match confirmed |
+| Backup size displayed | 5.81 MB |
 
-Dashboard上でNAS保存済みの状態と、
-転送待ち0件の表示を確認した。
+バックアップ管理画面において、
+最新バックアップのNAS保存および
+ハッシュ一致が確認済みであることを確認した。
+
+![NAS Backup Validation](../screenshots/backup-management.png)
+
+なお、これは画面に記録された照合結果に基づく確認である。
+試験復元そのものの成功については別途検証を要する。
 
 NASを稼働中のDBの保存場所として
 使用しているわけではない。
