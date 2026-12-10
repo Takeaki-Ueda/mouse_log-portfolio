@@ -19,6 +19,27 @@ mouse_logは、動物実験を行う研究室において、
 
 ![Dashboard](screenshots/dashboard.png)
 
+### Project Highlights
+
+- 研究室内の情報管理課題を起点とした個人開発
+- Python / PySide6 / SQLiteによるデスクトップアプリケーション
+- 個体・実験・在庫・温湿度データの統合管理
+- 開発初期の個体一覧取得におけるSQL発行数の集約
+  （1,001本から1本）
+- v3.0.6の非GUI自動テスト311件合格
+- Windows実機での動作確認
+- DEMO環境から実NASへの保存・ハッシュ照合確認
+
+生成AIを実装支援に活用しながら、
+要求定義、技術選定、設計判断、レビュー、
+実環境での検証を担当しました。
+
+### Technical Documentation
+
+- [Design Decisions — 設計判断](docs/design-decisions.md)
+- [Performance Evaluation — 性能評価](docs/performance.md)
+- [Validation Report — 検証結果](docs/validation.md)
+
 ## Background
 
 研究室内では、以下の情報が紙台帳、Excel、
