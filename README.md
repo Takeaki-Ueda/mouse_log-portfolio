@@ -19,6 +19,12 @@ mouse_logは、動物実験を行う研究室において、
 
 ![Dashboard](screenshots/dashboard.png)
 
+※ 架空データを用いたDEMO画面です。
+在庫カードは期限切れかつ残数のあるロット数を表示しており、
+登録済み在庫の総数ではありません。
+実験日程の要確認表示は、未確認の予定を含む
+デモデータに対する表示例です。
+
 ### Project Highlights
 
 - 研究室内の情報管理課題を起点とした個人開発
@@ -88,7 +94,7 @@ mouse_logは、動物実験を行う研究室において、
 
 ![Animal Management](screenshots/mouse-management.png)
 
-### Research Data Visualization
+### Animal Monitoring and Data Visualization
 
 測定日時点の実験群への所属履歴に基づき、
 群別体重を平均値 ± SDとして可視化します。
@@ -191,10 +197,37 @@ SwitchBotのCSVデータを取り込み、
 | Semantic errors | 0 |
 | Missing information detected by validation | 0 |
 | Overlapping assignments | 0 |
-| NAS backup | Passed |
 
-上記はデモ環境における実際の検証結果です。
-実際の研究データや研究成果を示すものではありません。
+Semantic errorsは、搬入前・死亡日より後の測定記録や
+日付情報の矛盾など、実装された検証条件に基づく
+研究記録上の論理的な不整合を指します。
+
+検証結果が0件であることは、
+研究データの科学的妥当性そのものを保証しません。
+
+### NAS Backup Validation
+
+- Local backup: Completed
+- NAS backup transfer: Completed
+- Latest backup hash: Match confirmed
+- Restore test: Not confirmed
+
+DEMO環境では実際のNASへのバックアップ保存と、
+最新バックアップのハッシュ一致を確認しました。
+
+NASからの試験復元の成功は未確認であり、
+保存成功と復旧可能性は区別しています。
+
+### Execution and Test Environments
+
+| Environment | Configuration |
+| --- | --- |
+| Application runtime | Windows / Python 3.13 |
+| Automated test environment | Linux / Python 3.12.16 |
+| Windows GUI validation | Manual operation |
+
+非GUI自動テストとWindows実機での動作確認は、
+異なる環境および検証範囲で実施しています。
 
 ## Technology Stack
 
