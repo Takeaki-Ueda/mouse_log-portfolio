@@ -1,2 +1,66 @@
-# mouse_log-portfolio
-Laboratory management system for animal research, inventory, environmental monitoring, and experimental records.
+
+# mouse_log
+
+研究室向け統合管理システム  
+Laboratory Management System for Animal Research
+
+## Overview
+
+mouse_logは、動物実験を行う研究室において、
+分散して管理されている実験関連情報を統合し、
+情報の参照性、管理効率およびデータの信頼性を
+向上させることを目的として開発したシステムです。
+
+## Background
+
+研究室内では、マウスの個体情報、消耗品の在庫、
+実験記録、温湿度履歴などが異なる媒体や
+アプリケーションで管理されていました。
+
+これらの情報を一元的に管理するため、
+研究現場の要求に基づいてシステムを設計しました。
+
+## Features
+
+- マウスの個体情報・体重管理
+- 消耗品・備品の在庫管理
+- 温湿度データの記録・可視化
+- 実験情報の管理
+- データベースのバックアップ
+- NASへのバックアップ保存
+- システムの更新・バージョン管理
+
+## Technology Stack
+
+| Category | Technology |
+| --- | --- |
+| Programming Language | Python |
+| GUI Framework | PySide6 |
+| Database | SQLite |
+| Operating System | Windows |
+| Testing | pytest |
+
+## Development Approach
+
+開発にあたっては、以下の項目を重視しました。
+
+- 研究現場に基づく要求定義
+- データの整合性
+- システムの保守性・拡張性
+- パフォーマンスの実測と改善
+- 異常終了時の安全性
+- 実環境における動作検証
+
+生成AIを開発支援に活用しながら、
+要求定義、設計方針の策定、実装内容の監査、
+技術選定および実環境での動作検証を行いました。
+
+## Project Status
+
+研究室内の実環境で動作検証を実施しています。
+
+本リポジトリは開発実績の紹介を目的とした
+ポートフォリオです。
+
+実際の研究データ、認証情報、ネットワーク情報、
+運用環境の設定ファイルは掲載していません。
