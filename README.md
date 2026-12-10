@@ -225,12 +225,12 @@ flowchart TD
 
 ## System Design
 
-技術選定の理由、代替案、設計上の制約および
-開発過程における意思決定については、
+技術選定の理由、性能評価および検証結果については、
 以下の文書にまとめています。
 
 - [Design Decisions（設計判断の詳細）](docs/design-decisions.md)
-
+- [Performance Evaluation（性能評価）](docs/performance.md)
+- [Validation Report（検証結果・適用限界）](docs/validation.md)
 
 システムの設計においては、機能の実装だけでなく、
 データの整合性、保守性および運用時の安全性を重視しました。
