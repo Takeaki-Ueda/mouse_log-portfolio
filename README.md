@@ -131,6 +131,13 @@ SwitchBotのCSVデータを取り込み、
 稼働中のSQLiteデータベースをNAS上で直接操作する
 構成ではありません。
 
+以下はDEMO環境におけるNASバックアップの確認画面です。
+
+ローカル保存1件、NAS保存1件、転送待ち0件、
+最新バックアップのハッシュ一致を確認しました。
+
+![Backup Management](screenshots/backup-management.png)
+
 ## Demonstration Environment
 
 実運用環境から分離したデモ環境を構築し、
