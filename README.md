@@ -182,6 +182,47 @@ SwitchBotのCSVデータを取り込み、
 | Operating System | Windows |
 | Testing | pytest |
 
+
+## System Architecture
+
+現行の運用構成では、アプリケーションと
+SQLiteデータベースをローカルPC上で管理し、
+NASをバックアップの保存先として使用しています。
+
+```mermaid
+flowchart TD
+    U["User / Researcher"]
+
+    subgraph PC["Windows / Local PC"]
+        GUI["PySide6 GUI"]
+        APP["Python Application"]
+        FILE["CSV Import / Export"]
+        REPORT["HTML Reports"]
+        DB[("SQLite / WAL")]
+        BACKUP["Local Backup"]
+
+        GUI --> APP
+        APP --> FILE
+        APP --> REPORT
+        APP <--> DB
+        DB --> BACKUP
+    end
+
+    NAS[("NAS / Backup Storage")]
+
+    U --> GUI
+    BACKUP -->|"Copy and Hash Verification"| NAS
+```
+
+### Architecture Policy
+
+- アプリケーションとDBはローカルPC上で動作
+- NASはバックアップの保存先として使用
+- 稼働中のSQLite DBをNAS上に配置しない
+- プログラム領域とデータ領域を分離
+- バックアップ転送後に保存データを照合
+- 複数端末からの利用については継続検証中
+
 ## System Design
 
 システムの設計においては、機能の実装だけでなく、
